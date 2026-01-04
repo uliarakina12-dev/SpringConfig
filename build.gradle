@@ -1,0 +1,41 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.3.4'  // Рекомендую 3.3.4 на январь 2026, 4.0.1 ещё не вышла стабильно
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'org.example'
+version = '0.0.1-SNAPSHOT'
+description = 'SpringProfileDemo'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Основной стартер Spring Boot с веб-поддержкой (включает spring-webmvc, tomcat и т.д.)
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+
+    // Lombok (если планируешь использовать @Getter/@Setter/@NoArgsConstructor и т.д.)
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+    // Тесты
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
+
+// Дополнительно: удобная задача для запуска приложения прямо из Gradle
+tasks.named('bootRun') {
+    // Можно задать параметры JVM или свойства здесь, если нужно
+    // Например: systemProperty 'netology.profile.dev', 'true'
+}
